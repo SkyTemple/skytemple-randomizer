@@ -13,7 +13,7 @@ curl https://skytemple.org/build_deps/armips.exe -O
 
 # Install NSIS
 curl https://skytemple.org/build_deps/nsis.zip -O
-unzip -o nsis.zip -d "C:\Program Files (x86)\NSIS"
+Expand-Archive -Path nsis.zip -DestinationPath "C:\Program Files (x86)\NSIS" -Force
 
 python -m venv C:\skytemple-venv
 C:\skytemple-venv\Scripts\activate.ps1

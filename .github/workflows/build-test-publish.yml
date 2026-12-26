@@ -28,7 +28,7 @@ jobs:
       - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y libgirepository1.0-dev python3-gi python3-gi-cairo gir1.2-gtk-4.0
+          sudo apt-get install -y libgirepository1.0-dev libgirepository-2.0-dev python3-gi python3-gi-cairo gir1.2-gtk-4.0 libcairo2-dev pkg-config
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
         with:
@@ -47,7 +47,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install gobject-introspection and other build deps
-        run: sudo apt-get update && sudo apt-get install -y gobject-introspection libgirepository1.0-dev gir1.2-gtk-4.0 gir1.2-adw-1 pkg-config libcairo2-dev gettext make
+        run: sudo apt-get update && sudo apt-get install -y gobject-introspection libgirepository1.0-dev libgirepository-2.0-dev gir1.2-gtk-4.0 gir1.2-adw-1 pkg-config libcairo2-dev gettext make
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
@@ -85,7 +85,7 @@ jobs:
         with:
           submodules: true
       - name: Install gobject-introspection and other build deps
-        run: sudo apt-get update && sudo apt-get install -y gobject-introspection libgirepository1.0-dev gir1.2-gtk-4.0 gir1.2-adw-1 pkg-config libcairo2-dev gettext make
+        run: sudo apt-get update && sudo apt-get install -y gobject-introspection libgirepository1.0-dev libgirepository-2.0-dev gir1.2-gtk-4.0 gir1.2-adw-1 pkg-config libcairo2-dev gettext make
       - name: Rewrite version for dev if not tag
         if: "!startsWith(github.ref, 'refs/tags/')"
         run: |

@@ -185,9 +185,11 @@ class NpcRandomizer(AbstractRandomizer):
                 if any(block.begin < string_id <= block.end for block in shop_replace_regions if block is not None):
                     for shop_regex in shop_texts[lang.name]:
                         new_text = shop_regex.sub(
-                            lambda match: match.string[match.start(0) : match.start(1)]
-                            + mapped_actor_names[match.group(1)]
-                            + match.string[match.end(1) : match.end(0)],
+                            lambda match: (
+                                match.string[match.start(0) : match.start(1)]
+                                + mapped_actor_names[match.group(1)]
+                                + match.string[match.end(1) : match.end(0)]
+                            ),
                             new_text,
                         )
                 if any(block.begin < string_id <= block.end for block in plain_replace_regions if block is not None):
